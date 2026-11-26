@@ -1,9 +1,9 @@
-name: Daily AI News Push
+name: Daily Hearthstone & NetEase Deck News Push
 
 on:
-  # 定时任务：UTC 0:00 = 北京时间早上 8:00
+  # 定时任务：UTC 11:00 = 北京时间 19:00；UTC 21:00 = 北京时间次日 05:00
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "0 11,21 * * *"
   # 允许在 Actions 页面手动点按钮触发
   workflow_dispatch:
 
@@ -30,3 +30,12 @@ jobs:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          WECHAT_APPID: ${{ secrets.WECHAT_APPID }}
+          WECHAT_APPSECRET: ${{ secrets.WECHAT_APPSECRET }}
+          WECHAT_TEMPLATE_ID: ${{ secrets.WECHAT_TEMPLATE_ID }}
+          WECHAT_OPENIDS: ${{ secrets.WECHAT_OPENIDS }}
+          WECHAT_MAX_PUSH: ${{ secrets.WECHAT_MAX_PUSH }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_CHANNEL: ${{ secrets.PUSHPLUS_CHANNEL }}
+          PUSHPLUS_TOPIC: ${{ secrets.PUSHPLUS_TOPIC }}
+          PUSHPLUS_TO: ${{ secrets.PUSHPLUS_TO }}
